@@ -9,7 +9,16 @@ shapes are unchanged. See the [conformance classes](conformance.md).
 
 ## 1. Overview
 
-The Agent Trust Manifest (ATM) is a JSON document published by a system operator to declare machine-readable trust properties for agent interaction.
+The Agent Trust Manifest (ATM) is a JSON document published by a receiving
+platform or its designated publisher to declare machine-readable trust
+properties for agent interaction.
+
+The visiting agent's owner sets the policy the agent uses to decide whether to
+engage and what evidence is sufficient for the proposed action. The receiving
+site owner sets or delegates the site's permission policy; the platform
+enforces it at invocation. Neither party's decision substitutes for the
+other's. The manifest publisher and any assessor are identified in their
+respective roles; publication does not imply ownership or enforcement authority.
 
 The default well-known location is:
 
@@ -89,7 +98,7 @@ Each entry identifies the artifact `type`, `uri`, `schema_uri`, `version`, `owne
 
 `governance_artifacts[].owner` is an implementation-defined string identifying the responsible component or role maintaining the referenced artifact. It must contain at least one non-whitespace character. For example, fictional implementations might use `example_catalog_team` or `example_ratings_team`; these labels are illustrative, not a required or recommended vocabulary.
 
-This field does not identify the owner of an organization or a verifier, establish verifier independence, or grant trust or authority. It does not replace the separate `issuer`, `subject`, or verification identity fields.
+This field does not identify the visiting agent's owner, the receiving site's owner, or a verifier. It does not establish verifier independence or grant trust or authority. It does not replace the separate `issuer`, `subject`, or verification identity fields.
 
 This draft widens the earlier fixed owner vocabulary to accept any nonblank string while retaining the existing field name and artifact shape. Previously accepted owner labels remain valid. Validators using the earlier fixed vocabulary may reject new implementation-defined labels until their schema is updated.
 
@@ -117,7 +126,7 @@ A core ATM document is a declaration, not proof. Consumers should treat unsigned
 
 ## Platform-control clarification and experimental work
 
-The `issuer` identifies the publisher; it must not be assumed to identify the assessed platform, its control authority, enforcement point or an independent assessor. Evidence about an agent cannot satisfy a platform-control claim merely because identifiers match. An agent's ability and operator consent do not authorize a function the receiving platform does not permit. Capability discovery and structural validation grant no authority; the platform independently enforces current policy. Capability access/approval prerequisites do not establish caller eligibility or approval. Missing or stale information remains unresolved, without permission or an assertion that a capability is absent. Agent mandates remain outside ATM.
+The `issuer` identifies the publisher; it must not be assumed to identify the assessed platform, its control authority, enforcement point or an independent assessor. Evidence about an agent cannot satisfy a platform-control claim merely because identifiers match. The visiting agent's ability and its owner's consent do not authorize a function the receiving platform does not permit. Capability discovery and structural validation grant no authority; the platform independently enforces current policy. Capability access/approval prerequisites do not establish caller eligibility or approval. Missing or stale information remains unresolved, without permission or an assertion that a capability is absent. Agent mandates remain outside ATM.
 
 The existing v0.2.0 schema does not encode all these role and applicability distinctions. The [unreleased platform-control sidecar](platform-controls-draft-0.1.md) proposes explicit bindings through the existing `platform_policy` artifact link; its stricter profile requirements do not retrofit new required fields into v0.2.0.
 

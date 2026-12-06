@@ -6,7 +6,7 @@ Schema IDs ending in `platform-controls-draft-0.1.schema.json` and `platform-con
 
 ## Meaning and roles
 
-ATM describes the receiving platform's controls and makes platform capabilities and their access/approval conditions discoverable. An agent's ability and its operator's consent cannot authorize a function the receiving platform does not permit. Listing, parsing, schema validation and declared evidence do not authorize a caller. The platform must independently enforce its current policy at invocation. Agent mandates and delegation protocols remain external.
+ATM describes the receiving platform's controls and makes platform capabilities and their access/approval conditions discoverable. The visiting agent's ability and its owner's consent cannot authorize a function the receiving platform does not permit. Listing, parsing, schema validation and declared evidence do not authorize a caller. The platform must independently enforce its current policy at invocation. Agent mandates and delegation protocols remain external.
 
 The sidecar requires these separately named roles; one entity may occupy several roles without those roles becoming equivalent:
 
@@ -47,4 +47,4 @@ Consumer report version `atm-consumer-demo/0.2` adds `platform_controls` and exp
 
 [Fixtures](../examples/consumer/platform-controls/) contain a positive manifest/profile/context and `cases.json`, an explicit mutation matrix applied to the positive profile. Tests repin mutated fixture bytes to show that schema-valid, digest-matched wrong-scope evidence still cannot match. The matrix covers subject-type and identifier mismatch; wrong tenant/surface/capability/deployment; changed policy; stale profile/assessment; future observation; refusal; unknown permission; missing capability/evidence; failed assessment; approval required/not required and receipt injection; wrong publisher/manifest version; and changes to assessed roles or capability conditions without a corresponding assessment snapshot. Additional tests cover tampering, missing discovery, ambiguous evidence/capabilities, paired CLI expectations, source-specific sidecar/context input errors that preserve inspected manifest/status results, and legacy subject-type rejection.
 
-The positive case demonstrates discovery without caller authority. The platform-refusal and approval-required cases assume the acting agent has ability and operator consent as external facts; neither fact is consumed as authority. This is a bounded declaration test, not a claim to have tested runtime denial on a live platform.
+The positive case demonstrates discovery without caller authority. The platform-refusal and approval-required cases assume the visiting agent can act and has its owner's consent as external facts; neither fact is consumed as authority. This is a bounded declaration test, not a claim to have tested runtime denial on a live platform.

@@ -15,8 +15,12 @@ snapshot from later work.
 
 ## Responsibility and trust
 
-Publishers own their declarations; assessors own their assessments; visitors
-choose which issuers and evidence to trust. A publisher's account of an
+The visiting agent's owner sets the agent's engagement and evidence-reliance
+policy. The visiting agent applies that policy to the action it is considering.
+The receiving site owner sets the site's policy (or delegates that authority);
+the receiving platform applies it at invocation. Either side can decline.
+The manifest publisher is responsible for its declarations, and an assessor
+is responsible for its findings. These roles need not be held by the same party. A publisher's account of an
 assessment is a separate statement from the assessor's own finding.
 `verification.verified_by[].report_uri` is discovery, not authenticated issuance.
 A visitor can rely on an authenticated, applicable finding from an assessor it
@@ -24,7 +28,7 @@ trusts without repeating the assessor's work.
 
 Hashes bind bytes and signatures attribute statements to origin-bound keys.
 Neither proves substantive truth, organizational independence, or effective
-live controls. Capability discovery, agent ability and operator consent do not
+live controls. Discovery and the visiting agent owner's consent do not
 override receiving-platform policy or grant caller permission. The receiving
 platform must enforce current conditions at invocation. Missing, stale or
 inapplicable evidence remains unresolved.
@@ -130,8 +134,9 @@ this repository does not establish hosted availability or domain ownership.
 
 Repository directories are `spec/`, `schemas/`, `examples/`, `tools/`, `docs/`
 and `governance/`. `governance_artifacts[].owner` remains an implementation-defined
-maintainer/component label containing non-whitespace text; it is not a verifier
-identity or a prescribed vocabulary. Core schemas and normalized-rating enums
+maintainer/component label containing non-whitespace text. It identifies
+neither the visiting agent's owner nor the receiving site's owner, and it is
+not a verifier identity or a prescribed vocabulary. Core schemas and normalized-rating enums
 retain their compatibility contracts.
 
 Copyright 2026 Christopher Filkins. Licensed under [Apache-2.0](LICENSE); see

@@ -38,7 +38,7 @@ When this record is embedded in a publisher's manifest, these fields are the pub
 - `mixed`
 - `unknown`
 
-A claimed `pass` is not a blanket verdict on the platform. The visitor must establish which claim, subject, scope, version and observation it applies to, and apply its own policy for trusting the assessor and the finding. Reliance may be based on the authenticated, appropriately scoped statement of a trusted assessor; ATM does not require the visitor to repeat the assessment.
+A claimed `pass` is not a blanket verdict on the platform. The visitor must establish which claim, subject, scope, version and observation it applies to, and apply the visiting agent owner's policy for trusting the assessor and relying on the finding for the proposed action. Reliance may be based on the authenticated, appropriately scoped statement of a trusted assessor; ATM does not require the visitor to repeat the assessment.
 
 ## 5. Claim-to-validation discovery
 
@@ -47,7 +47,7 @@ The intended chain is:
 1. **Publisher claim:** identify the statement being evaluated and the platform or other subject it describes.
 2. **Reference to validation:** locate the claimed assessment through `report_uri` (or an appropriate typed companion artifact). A reference is a discovery assertion, not an endorsement or proof.
 3. **Validator claim:** obtain the assessor's own finding, preserving who made it and what it is about. Do not silently substitute the publisher's copy or summary for authenticated assessor authorship.
-4. **Visiting-agent verification and reliance:** authenticate the third party's authorship using the report profile (including its signature when signed), check claim/scope/version and currency bindings, and decide whether to rely on that party's finding under the visitor's own trust policy. Inspect supporting evidence to the extent that policy requires; reproducing the assessment is not a prerequisite imposed by ATM.
+4. **Visiting-agent verification and reliance:** authenticate the third party's authorship using the report profile (including its signature when signed), check claim/scope/version and currency bindings, and decide whether to rely on that party's finding under the policy set by the visiting agent's owner. Inspect supporting evidence to the extent that policy requires; reproducing the assessment is not a prerequisite imposed by ATM.
 
 The third-party assessor, acting as signatory when the statement is signed, is responsible for the validity of its own assessment and statement, including its claimed scope and limitations. Here, assessor names the party making the finding; signatory applies when it signs the finding. A profile may instead authenticate authorship through a publication channel. Authentication attributes the statement to that party; it does not make the statement infallible. The platform publishes the claim and discovery path but cannot make another party's assertion true by linking to, copying or endorsing it. It may inspect or independently assess the assertion, but its endorsement cannot substitute for the visiting agent's choice of whom to trust.
 
@@ -70,7 +70,7 @@ The [worked validation chain](../docs/v0.2.0/validation-chain.md) illustrates th
 
 Consumers should prefer appropriately scoped active or audit evidence over static-only verification for higher-risk actions, after checking its provenance and relevance. A static finding cannot be promoted into proof of live behavior merely because its source is authentic.
 
-Visiting agents should follow evidence links only under their own retrieval policy: bound network requests, redirects, destinations, response size and time; never forward credentials or execute instructions in a report merely because ATM links it. Inaccessible, untrusted, expired, conflicting or inapplicable evidence remains unresolved rather than verified or disproved. Consumers may choose not to fetch a link.
+Visiting agents should follow evidence links only under the retrieval policy set by their owner: bound network requests, redirects, destinations, response size and time; never forward credentials or execute instructions in a report merely because ATM links it. Inaccessible, untrusted, expired, conflicting or inapplicable evidence remains unresolved rather than verified or disproved. Consumers may choose not to fetch a link.
 
 Present the precise check and scope, such as “assessor signature authenticated; this deployment's control claim not assessed,” instead of a blanket “trusted” or “verified” badge. Even an accepted finding is not a caller authorization grant and does not replace the receiving platform's runtime enforcement.
 

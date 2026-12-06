@@ -49,7 +49,7 @@ A mechanism appearing in `mechanisms` is not automatically required. `requiremen
 
 Groups cannot be empty, use unknown operators, or repeat keys within a group. Every referenced key must resolve unambiguously within this document. A supported entry outside every group is optional support. A required entry declared unsupported or unknown is an unresolved condition, not a fulfilled requirement. A dangling key or unknown mandatory mechanism/version/profile must not silently pass. For one-of, an understood applicable alternative may remain usable even when a different alternative is unknown; the unknown branch itself is never considered satisfied. For all-of, one unresolved member leaves the group unresolved.
 
-These are declaration semantics, not an authorization engine. An external implementation determines whether a real caller actually presents and fulfills an accepted mechanism under current platform policy. Discovering a group, recognizing its vocabulary or validating its structure does not satisfy it. Platform refusal or an additional approval requirement remains authoritative. No capability listing or operator authorization overrides it.
+These are declaration semantics, not an authorization engine. An external implementation determines whether a real caller actually presents and fulfills an accepted mechanism under current platform policy. Discovering a group, recognizing its vocabulary or validating its structure does not satisfy it. Platform refusal or an additional approval requirement remains authoritative. No capability listing or authorization from the visiting agent's owner overrides it.
 
 ## Missing, unknown and stale information
 

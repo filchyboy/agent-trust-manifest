@@ -18,7 +18,7 @@ Offline:
   --at 2026-10-06T18:00:00Z
 ```
 
-The expected origin is chosen by the operator, not derived as an authority from the manifest. `--at` is for repeatable offline fixtures only. Without it, the decision uses the current UTC clock.
+The expected origin is chosen by the person or system running the reference consumer on the visiting side, not derived as an authority from the manifest. `--at` is for repeatable offline fixtures only. Without it, the decision uses the current UTC clock.
 
 Network mode:
 
@@ -26,7 +26,7 @@ Network mode:
 .venv/bin/python tools/consumer/consume.py --origin https://your-public-host.example
 ```
 
-The host above is fictional; replace it with an operator-selected public HTTPS origin. This fetches only `/.well-known/agent-trust.json`. Evidence URLs are never followed. To check status bytes, independently obtain them through an appropriate trusted workflow and pass their explicit local path with `--status-file`. The consumer does not authenticate how that file was obtained. `--at` and `--expected-origin` are rejected in network mode.
+The host above is fictional; replace it with a public HTTPS origin selected on the visiting side. This fetches only `/.well-known/agent-trust.json`. Evidence URLs are never followed. To check status bytes, independently obtain them through an appropriate trusted workflow and pass their explicit local path with `--status-file`. The consumer does not authenticate how that file was obtained. `--at` and `--expected-origin` are rejected in network mode.
 
 The CLI writes a JSON report. Exit 0 means the result is `manual_review`, not that access is allowed or trust is established. Exit 1 means `hold`; argument-parser usage errors use exit 2.
 
@@ -74,9 +74,9 @@ The [unreleased profile](../../spec/platform-controls-draft-0.1.md) adds explici
   --at 2026-10-06T18:00:00Z
 ```
 
-The operator selects the expected context independently; it cannot be derived from the sidecar as authority. The explicit file is discovered via the manifest's existing `platform_policy` link, but never fetched. Its reference, digest and publication/expiry must match. The profile binds separately to publisher, subject and manifest version; the selected capability and assessment must exactly match platform type/ID, deployment, tenant, surface and policy version. The assessment also repeats the declared control authority, enforcement point and complete capability conditions; a stale snapshot cannot silently cover changed roles or requirements even when the policy version is reused. This experimental profile supports no scope inheritance. Wrong types/scopes, stale input or changed expected policy produce explained `hold`/unresolved output.
+The party running the consumer on the visiting side selects the expected context independently; it cannot be derived from the sidecar as authority. The explicit file is discovered via the manifest's existing `platform_policy` link, but never fetched. Its reference, digest and publication/expiry must match. The profile binds separately to publisher, subject and manifest version; the selected capability and assessment must exactly match platform type/ID, deployment, tenant, surface and policy version. The assessment also repeats the declared control authority, enforcement point and complete capability conditions; a stale snapshot cannot silently cover changed roles or requirements even when the policy version is reused. This experimental profile supports no scope inheritance. Wrong types/scopes, stale input or changed expected policy produce explained `hold`/unresolved output.
 
-`platform_controls.capability` displays declared access conditions and `approval_required`. Listing a capability does not guarantee caller eligibility, and `approval_required` does not imply `approval_granted`. An agent/operator authorization cannot override platform refusal or additional approval. The consumer does not accept agent mandates or invoke capabilities. `policy.caller_eligibility` stays `unresolved`; `access_granted`, `approval_granted` and `runtime_enforcement_performed` stay false.
+`platform_controls.capability` displays declared access conditions and `approval_required`. Listing a capability does not guarantee caller eligibility, and `approval_required` does not imply `approval_granted`. Authorization from the visiting agent's owner cannot override platform refusal or an additional platform approval requirement. The consumer does not accept agent mandates or invoke capabilities. `policy.caller_eligibility` stays `unresolved`; `access_granted`, `approval_granted` and `runtime_enforcement_performed` stay false.
 
 Missing or malformed requested sidecar/context files produce a source-specific unresolved reason while preserving independently inspected manifest/status results.
 
