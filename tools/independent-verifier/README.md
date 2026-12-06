@@ -82,7 +82,7 @@ v1. The signature-only CLI retains its separate signature-authentication meaning
   neither appoints that list nor makes the assessment true. No retrieval,
   operational-status consumer, deployment/tenant/surface finding or access
   decision is implemented here.
-- Explicit offline JWKS provenance remains operator supplied. Snapshot expiry
+- Explicit offline JWKS provenance remains supplied by the party running the verifier on the visiting side. Snapshot expiry
   and revoked-key rejection do not establish the latest publication or a full
   finding revocation/status lifecycle.
 - This is an independent implementation of the bounded offline consumer class,

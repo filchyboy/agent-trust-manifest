@@ -6,9 +6,9 @@ ATM's proposed contribution is portable declarations and assessable evidence abo
 
 ## Function, subject and enforcement are separate questions
 
-Ask what an artifact does, whom its claims describe, and where its requirements are enforced. These axes do not divide whole projects into exclusive agent-control and platform-control categories. An operator's spending limit can constrain an agent while a payment service enforces it; a merchant's purchase restriction remains a receiving-platform policy.
+Ask what an artifact does, whom its claims describe, and where its requirements are enforced. These axes do not divide whole projects into exclusive agent-control and platform-control categories. A visiting agent owner's spending limit can constrain the agent while a payment service enforces it; a merchant's purchase restriction remains a receiving-platform policy.
 
-The publisher, requesting agent, operator, credential issuer, receiving platform, control authority, enforcement point and assessor can be different parties. Matching identifiers do not make these roles interchangeable. In particular, evidence about an agent cannot substantiate a receiving-platform control merely because IDs match.
+The publisher, visiting agent, visiting agent owner, credential issuer, receiving site owner, platform control authority, enforcement point and assessor can be different parties. Matching identifiers do not make these roles interchangeable. In particular, evidence about an agent cannot substantiate a receiving-platform control merely because IDs match.
 
 ## Analytical functional map
 
@@ -22,6 +22,7 @@ The assurance column describes the intended role of each mechanism when its appl
 | [Verifiable Intent (VI)](https://verifiableintent.dev/spec/) | Layered credentials binding user identity/key, consent or delegation, and agent fulfillment. | Inspectable delegated scope and transaction bindings; not blanket merchant permission or independent control assessment. | Merchants and payment participants validate their portions; [cumulative limits require stateful network checks](https://verifiableintent.dev/spec/security-model/). |
 | [Signature Agent Card](https://www.ietf.org/archive/id/draft-meunier-webbotauth-registry-03.txt), coauthored by Thibault Meunier | Metadata and keys for an entity originating or forwarding signed requests, including declared bot behavior. | Discoverable requester metadata supports signature processing; declared behavior is not verified effectiveness or a receiving-platform assessment. | Relying origin verifies requests and applies its policy; publishing a card grants no access. |
 | [Femi Alla's Agent Identity Document (AID)](https://datatracker.ietf.org/doc/draft-alla-agent-identity-document/02/) | Hosted agent identity, accountability, lifecycle and provider/operator assertions. | Separates provider facts and dated owner checks from operator claims. Neither lifecycle status nor a provider check proves platform-control effectiveness. | Provider manages identity lifecycle; relying systems decide how to use those facts. |
+| [Jonathan M. Watson's Cryptographic Verification Sidecar (CVS)](https://github.com/JonathanMastersWatson/Evidence-Sidecar) | Independent per-action witnessing within declared observation surfaces and windows. | Evidence of what the witness observed, with gaps visible; not proof that a decision was correct or that undeclared routes were covered. | The witness records. The verifier decides what the record supports. Neither function grants authorization. |
 | ATM manifest and companion artifacts | Receiving-platform declarations, capability conditions and scoped evidence references. | Discovery and structural validation establish no caller authority or truth of a control claim. Missing/stale information stays unresolved. | Platform independently enforces current policy. This repository's bounded consumer only reports `hold` or `manual_review`, granting no access. |
 
 ## Overlap and ATM's boundary
@@ -36,12 +37,14 @@ VI similarly carries authorization evidence across parties. Its [security model]
 
 Identity documents overlap with ATM in metadata discovery, lifecycle and evidence boundaries. Signature Agent Card reuses client metadata and key-discovery mechanisms; ATM should not duplicate it as another requester identity card. AID's separation of provider facts from operator assertions is useful precedent: its optional `public_key` assigns no verification semantics, and lifecycle status is not liveness. Neither artifact should silently become evidence about another system's controls. [Card -03](https://www.ietf.org/archive/id/draft-meunier-webbotauth-registry-03.txt), [AID -02](https://datatracker.ietf.org/doc/draft-alla-agent-identity-document/02/).
 
-A platform capability listing does not guarantee caller eligibility. An agent's ability and operator consent cannot authorize a platform-prohibited function. Conversely, platform support for purchasing cannot authorize spending outside the operator's mandate. Discovery, signature validity, user consent, platform permission and evidence of effective controls remain distinct checks.
+Watson's [*What the Record Can Prove*](https://github.com/JonathanMastersWatson/Evidence-Sidecar/blob/main/papers/What_the_Record_Can_Prove_Per-Action_Execution_Evidence_and_the_Underwriting_of.md) distinguishes the proposal, rule, decision and observed result for an individual act. A suitably scoped witness record could support an assessor's finding without requiring the raw record to be public. ATM addresses what the visiting agent can establish from that finding before a proposed action. This is related work, not integration, interoperability or a dependency on CVS.
+
+A platform capability listing does not guarantee caller eligibility. The visiting agent's ability and its owner's consent cannot authorize a platform-prohibited function. Conversely, platform support for purchasing cannot authorize spending outside the mandate set by the visiting agent's owner. Discovery, signature validity, user consent, platform permission and evidence of effective controls remain distinct checks.
 
 ## Illustrative interaction — no tested combined stack
 
-1. An operator authorizes an agent to purchase within a budget through an accepted external mechanism. ATM does not issue that mandate.
-2. The agent discovers the receiving merchant's ATM material and purchase prerequisites. It evaluates authenticity, applicability and freshness under its own policy. Missing or stale information is unresolved, not permission or proof of absence.
+1. The visiting agent’s owner authorizes it to purchase within a budget through an accepted external mechanism. ATM does not issue that mandate.
+2. The agent discovers the receiving merchant's ATM material and purchase prerequisites. It evaluates authenticity, applicability and freshness under the policy set by the visiting agent's owner. Missing or stale information is unresolved, not permission or proof of absence.
 3. Supported identity/metadata mechanisms help the merchant identify the requester. AID and Signature Agent Card are possible building blocks, not required steps in an established ATM stack.
 4. The merchant authenticates the request and applies current admission rules. Depending on the deployment, Cloudflare recognition or TAP signals might contribute; this does not require stacking every mechanism together.
 5. Where supported, AP2 or VI artifacts substantiate the user's transaction authority. Relevant participants check constraints, bindings and any necessary runtime state. The merchant and payment issuer can still refuse.
@@ -51,7 +54,7 @@ For example, an authenticated agent has user consent to spend $200, but the merc
 
 ## Open integration questions
 
-- How should requester, operator, publisher, issuer, platform subject/deployment, authority and assessor identities be bound without equating them?
+- How should visiting agent, visiting agent owner, publisher, issuer, receiving site owner, platform subject/deployment, control authority and assessor identities be bound without equating them?
 - Can accepted credential or mandate mechanisms be advertised without exposing private policy or implying that every holder is eligible?
 - Which statements are authenticated, provider-checked, independently assessed or merely declared? How is assessor independence established?
 - Who checks expiry, key rotation, identity reassignment, revocation, policy changes and cumulative limits at the actual decision point?
@@ -60,7 +63,7 @@ For example, an authenticated agent has user consent to spend $200, but the merc
 
 ## Appendix: source versions and payment caveats
 
-The detailed payment research is condensed here as a source appendix rather than duplicated as a second narrative. Links below were accessed on 2026-10-25, except AID revision -02, rechecked on 2026-11-11. Web specifications are mutable snapshots, not commit-pinned conformance baselines.
+The detailed payment research is condensed here as a source appendix rather than duplicated as a second narrative. Links below were accessed on 2026-10-25, except AID revision -02, rechecked on 2026-11-11, and CVS and Watson’s paper, reviewed on 2026-12-06. Web specifications are mutable snapshots, not commit-pinned conformance baselines.
 
 | Source | Reviewed version/status and date |
 | --- | --- |
@@ -70,6 +73,7 @@ The detailed payment research is condensed here as a source appendix rather than
 | VI [overview](https://verifiableintent.dev/spec/), [credential format](https://verifiableintent.dev/spec/credential-format/), [constraints](https://verifiableintent.dev/spec/constraints/) and [security model](https://verifiableintent.dev/spec/security-model/) | Source headers identify `0.1-draft`, February 18, 2026; current [repository](https://github.com/agent-intent/verifiable-intent) calls it draft and Mastercard-maintained. |
 | Signature Agent Card [submitted -03](https://www.ietf.org/archive/id/draft-meunier-webbotauth-registry-03.txt) / [status](https://datatracker.ietf.org/doc/draft-meunier-webbotauth-registry/) | Individual Internet-Draft (intended Informational), June 26, 2026; expires December 28, 2026. Work in progress, not an adopted standard. |
 | AID [submitted -02](https://datatracker.ietf.org/doc/draft-alla-agent-identity-document/02/) / [status](https://datatracker.ietf.org/doc/draft-alla-agent-identity-document/) | Individual Internet-Draft (intended Informational), document header dated October 31, 2026; expires May 4, 2027. Work in progress, not an adopted standard. |
+| Watson's [CVS repository](https://github.com/JonathanMastersWatson/Evidence-Sidecar) and [*What the Record Can Prove*](https://github.com/JonathanMastersWatson/Evidence-Sidecar/blob/main/papers/What_the_Record_Can_Prove_Per-Action_Execution_Evidence_and_the_Underwriting_of.md) | Public architecture and December 4, 2026 paper, especially §§3–4. The paper describes limits of the reference implementation; no combined ATM test or deployment is claimed. |
 
 AP2's [September 16, 2025 launch article](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol) uses earlier Intent/Cart terminology. The current analysis uses v0.2 Checkout/Payment Mandates, each open or closed. Agent-to-agent mandate delegation remains outside the [current core's scope](https://ap2-protocol.org/ap2/specification/).
 

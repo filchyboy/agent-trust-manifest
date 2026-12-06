@@ -8,7 +8,7 @@ Status: proposed resolution record, 2026-11-09. [Issue #1](https://github.com/fi
 - Assessor identity, subject, publisher and control authority are separate roles. No URI equality, hash or declared independence label establishes their authority or the truth of their statements.
 - Evidence sufficiency and trusted-provider selection belong to the relying party and the applicable claim-family profile, not a universal ATM assessor registry or compulsory reference validator.
 - A current, applicable adverse finding is not the same as unavailable, expired, unknown or unauthenticated evidence. Host withdrawal and notification require the host's explicit policy and authenticated evidence; this consumer performs neither.
-- Runtime platform permission is separate from discovery and reliance. Neither an agent's ability nor its operator's consent bypasses the receiving platform's current controls.
+- Runtime platform permission is separate from discovery and reliance. Neither the visiting agent's ability nor its owner's consent bypasses the receiving platform's current controls.
 
 ## Four-group decision and coverage matrix
 
@@ -31,7 +31,7 @@ The network worker's `incomplete_body` reason is now preserved through the sanit
 
 ## What would permit broader resolution
 
-The six platform-boundary acceptance criteria in issue #1 have offline declaration-level coverage: capability discovery, no operator-consent bypass, subject-type separation, exact scope, changed/stale policy handling, and approval-required not approval-granted. They do not demonstrate a live enforcement point or authenticate an assessor.
+The six platform-boundary acceptance criteria in issue #1 have offline declaration-level coverage: capability discovery, no bypass based on visiting agent owner consent, subject-type separation, exact scope, changed/stale policy handling, and approval-required not approval-granted. They do not demonstrate a live enforcement point or authenticate an assessor.
 
 Before describing the broader trust questions as resolved, review a concrete claim-family/authentication profile and demonstrate:
 

@@ -74,7 +74,7 @@ independence, with false access output.
 
 This implements the bounded offline consumer class in two code paths. It does
 not claim independent HTTP/TLS retrieval conformance or a finding lifecycle.
-Operator-selected offline key provenance remains an assumption. Third-party
+Offline key provenance supplied on the visiting side remains an assumption. Third-party
 replay/review by another implementer remains outstanding; two implementations
 maintained in the same project are not themselves an independent assessment
 of the protocol or a complete production conformance certificate.

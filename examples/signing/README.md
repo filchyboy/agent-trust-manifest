@@ -9,6 +9,35 @@ The final manifest links a stable assessor finding ID. The assessor finding
 then binds the digest of those manifest bytes, avoiding a circular hash.
 `report_uri` only discovers a report; a link does not authenticate the assessor.
 
+## One finding, two proposed actions
+
+In this separate fictional policy example, the visiting agent's owner sets
+the rules the agent applies before acting. The receiving site owner sets or
+delegates the site's policy, which the platform enforces at invocation.
+
+A signed finding describes observations of explicit invocation on the public
+catalog. The assessor did not observe the customer-data submission surface.
+The visiting agent's owner permits public catalog reads, but requires a
+current finding from an approved assessor that covers the submission surface
+before the agent sends customer data.
+
+| Proposed action | Result under the visiting agent owner's policy |
+| --- | --- |
+| Read the public catalog | The visiting agent's policy permits reading the public catalog. The finding does not grant access. |
+| Submit customer data | The agent does not submit. The authentic finding does not cover this action. |
+
+The finding did not change. The proposed action and its evidence requirements
+did. Insufficient coverage is not a signature failure or a site-wide distrust
+verdict. The receiving platform still enforces its own policy; neither
+side's permission substitutes for the other's.
+
+The owner policy is separate from the manifest. This is an illustration,
+not a new v1 test vector. The current invocation finding signs one typed
+platform claim; it does not encode the example's action-specific coverage
+and gaps as structured fields.
+
+## Run the demonstration
+
 From the repository root, with Python 3.11.18 and project requirements installed:
 
 ```sh

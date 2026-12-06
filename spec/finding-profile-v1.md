@@ -2,8 +2,8 @@
 
 Status: optional normative profile `atm-invocation-finding/1`, limited to the
 platform claim `/interaction_profile/explicit_invocation_required`. The third
-party is responsible for its assessment; the visitor chooses which assessors,
-methodologies and evidence to accept. This fictional demonstration performs no
+party is responsible for its assessment. The visiting agent's owner sets
+which assessors, methodologies and evidence the agent may rely on. This fictional demonstration performs no
 live assessment and creates no partnership or integration.
 
 The JSON object MUST have exactly these members; its detached signature uses

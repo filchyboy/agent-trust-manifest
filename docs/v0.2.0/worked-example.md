@@ -8,7 +8,7 @@ Every identity and hostname here is fictional. The `.example` origin is not a de
 
 The [manifest](../../examples/consumer/manifest.json) claims that consequential actions require explicit invocation and that content alone cannot trigger execution. It references one [operational-status feed](../../examples/consumer/operational-status.json), maintained by the fictional `example_status_team` role, and declares that feed's exact SHA-256 byte digest.
 
-The status feed says `operational`. Neither statement has been independently tested. The manifest and status identify the same fictional platform scope; the owner label grants no authority.
+The status feed says `operational`. Neither statement has been independently tested. The manifest and status identify the same fictional platform scope; the artifact-maintainer label (`governance_artifacts[].owner`) identifies neither the visiting agent's owner nor the receiving site's owner and grants no authority.
 
 ## 2. Run the consumer
 
