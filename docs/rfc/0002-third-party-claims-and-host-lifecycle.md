@@ -93,6 +93,12 @@ These are design concepts, not new ATM enum values. The exact internal state voc
 
 No arbitrary negative report should trigger withdrawal. The host must establish assessor authority/trust for its own publication policy, authentication, exact claim applicability, temporal ordering and conflict handling before acting. The host does not have to reproduce the assessor's work, but it must not treat a mere URL or unauthenticated `fail` as an accepted adverse finding.
 
+### Finding delivery and publication
+
+The validator issues findings under its own rubric and cadence. The publisher may retrieve them, receive them directly, or receive a notification and then retrieve them. Delivery does not authorize publication or make a finding more recent. The publisher authenticates the finding, checks that it applies to the claim, and decides whether to update the manifest. A visitor can verify the exact referenced finding and separately check the validator’s authoritative status before deciding whether to rely on it.
+
+This is proposed host guidance, not a requirement for any delivery protocol or a claim that the current verifier retrieves live finding status. The validator's observation time is distinct from the host's receipt and publication times. A matching digest for an earlier finding does not establish that it is still current; if authoritative status cannot be established, current status remains unknown.
+
 ## 6. Withdrawal, versioning and cache safety
 
 Withdrawal means removing the claim from the host's **currently advertised accepted claims**, not pretending the claim or failed finding never existed. Keep an audit record of the assertion revision, relevant assessment, decision policy/version, reason and time. Retention and privacy rules govern storage and access.

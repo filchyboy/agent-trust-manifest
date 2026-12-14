@@ -31,6 +31,8 @@ A verification record includes:
 
 When this record is embedded in a publisher's manifest, these fields are the publisher's account of a verification. Even a signed manifest authenticates only that publisher's statement, not the named validator's authorship or conclusion. The visiting agent follows `report_uri` to seek the validator's statement rather than accepting the embedded summary as that statement.
 
+See RFC 0002's [Finding delivery and publication](../docs/rfc/0002-third-party-claims-and-host-lifecycle.md#finding-delivery-and-publication) for proposed publisher intake and update behavior. The visitor's status check is separate from that delivery path.
+
 ## 4. Result values
 
 - `pass`
